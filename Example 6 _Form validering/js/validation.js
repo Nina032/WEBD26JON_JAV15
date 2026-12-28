@@ -14,11 +14,61 @@
     document.forms.register.noValidate = true; //Inaktiverar HTML5 validering - vi använder egen JS validering
 
     document.querySelector('form').addEventListener('submit', function(e){
+        let elements = this.elements;   //Samling av form kontroll
+        let valid = {};                 // Anpassat "valid" objekt
+        let isValid;                    //isValid: kontrollera formulärkontroller
+        let isFormValid;                //isFormValid: kontrollerar hela form
 
         //Utföra generiska kontroller
+        for(let i=0, l = elements.length; i<l; i++) {
+            isValid = validateReqiured(elements[i]) && validateTypes(elements[i]);
+            if(!isValid) {
+                showErrorMessage(elements[i]);
+            }else
+            {
+                removeErrorMessage(elements[i]);
+            }
+            valid[elements[i].id] = isValid;
+        }
+
         //Anpassad validering
+        //bio
+        if(!validateBio()) {
+            showErrorMessage(document.querySelector('#bio'));
+            valid.bio = false;
+        }else
+        {
+            removeErrorMessage(document.querySelector('#bio'));
+        }
+        
+        //lösenord
+        if(!validatePassword()) {
+            showErrorMessage(document.querySelector('#password'));
+            valid.password = false;
+        }else
+        {
+            removeErrorMessage(document.querySelector('#password'));
+        }
+
+        //parents consent
+         if(!validateParentsConsent()) {
+            showErrorMessage(document.querySelector('#parents-consent'));
+            valid.parentsConsent = false;
+        }else
+        {
+            removeErrorMessage(document.querySelector('#parents-consent'));
+        }
+
 
         //Kontrollera kan form skickas
+        for(let field in valid){
+            if(!valid[field]) {
+                isFormValid  = false;
+                break;
+            }
+            isFormValid = true;
+        }
+
 
         //Om form inte valideras, hindra att det skickas
         if(!isFormValid) {
@@ -101,7 +151,12 @@ function setErrorMessage(el, message) {
 function getErrorMessage(el) {
     return el.dataset.errorMessage || el.title
 }
+function showErrorMessage(el) {
 
+}
+function removeErrorMessage(el) {
+
+}
 
 
 // E. Objekt för att kontrollera datatyp med hjälp av REGEX
