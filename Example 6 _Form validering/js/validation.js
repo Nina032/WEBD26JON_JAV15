@@ -46,6 +46,22 @@ function isRequired(el) {
 function isEmpty(el) {
     return !el.value || el.value === el.placeholder;
 }
+//Kontrollera om värdet passar till type-attributet
+//Förlitar sig på validateType objektet (längst ner i filen - E.)
+function validateTypes(el) {
+    if(!el.value) return true;
+
+    let type = el.dataset.type || el.getAttribute('type');
+    if(typeof validateType[type] == 'function') {
+        return validateType[type](el);
+    }else
+    {
+        return true;
+    }
+
+}
+
+
 
 
 // C. Funktioner för annpassad validering
