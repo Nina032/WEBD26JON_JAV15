@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        body {margin: 30px;}
+    </style>
+</head>
+<body>
+    <form>
+        Select your favorite Color :
+        <select id="mySelect">
+            <option>Red</option>
+            <option>Green</option>
+            <option>Blue</option>
+            <option>White</option>
+        </select>
+    <input type="button" onclick="getOptions()" value="Count and Output all items">
+    </form>
+
+    <script>
+        function getOptions()
+        {
+        var x=document.getElementById("mySelect");
+        var txt1 = "No. of items : ";
+        var i;
+        l=document.getElementById("mySelect").length;  
+        txt1 = txt1+l;
+        for (i=0;i<x.length;i++)
+        {
+            txt1 = txt1 + "\n" + x.options[i].text;
+        }
+        alert(txt1);
+        }
+    </script>
+</body>
+</html>
