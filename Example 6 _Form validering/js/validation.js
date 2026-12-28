@@ -27,6 +27,30 @@
     }); ///Slut på anonym funktion som utlöses av submit knappen
 
 
+// B. Funktioner som anropas för att utföra generiska kontroller
+//Kontrollera om fältet är obligatorisk och om så är det har det ett värde - isRequired och isEmpty
+function validateReqiured(el) {
+    if(isRequired(el)) {
+        let valid = !isEmpty(el);
+        if(!valid) {
+            setErrorMessage(el, 'Field is required');
+        }
+        return valid;
+    }
+    return true;
+}
+
+function isRequired(el) {
+    return ((typeof el.required === 'boolean') && el.required) || (typeof el.required === 'string');
+}
+function isEmpty(el) {
+    return !el.value || el.value === el.placeholder;
+}
+
+
+// C. Funktioner för annpassad validering
+
+
 // D. Funktioner för hämta/sätta/visa/ta bort felmedelande
 function setErrorMessage(el, message) {
     el.dataset.errorMessage = message;      //Lagra felmeddelande med elementet
