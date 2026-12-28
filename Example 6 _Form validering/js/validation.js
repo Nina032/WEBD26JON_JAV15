@@ -18,7 +18,7 @@
         //Utföra generiska kontroller
         //Anpassad validering
 
-        //Kontrollera kan form skickar
+        //Kontrollera kan form skickas
 
         //Om form inte valideras, hindra att det skickas
         if(!isFormValid) {
@@ -58,13 +58,39 @@ function validateTypes(el) {
     {
         return true;
     }
+}
+// C. Funktioner för annpassad validering
+function validateBio() {
+    let bio = document.querySelector('#bio');
+    let valid = bio.value.lenght <= 140;
+    if(!valid) {
+        setErrorMessage(bio,'Please make sure your bio does not exceed 140 characters.');
+    }
 
+    return valid;
+}
+function validatePassword() {
+    let password = document.querySelector('#password');
+    let valid = password.value.lenght <= 8;
+    if(!valid) {
+        setErrorMessage(password,'Please make sure your password has at least 8 characters.');
+    }
+    return valid;
+}
+function validateParentsConsent() {
+    let parentsConsent = document.querySelector('#parents-consent');
+    let consentContainer = document.querySelector('#consent-container');
+
+    let valid = true;
+    if(consentContainer.className.indexOf('hide') === -1) {  //Om kryssrutan visas
+        valid = parentsConsent.checked;
+        if(!valid) {
+            setErrorMessage(parentsConsent, 'You need your parents consent');
+        }
+    }
+    return valid;
 }
 
-
-
-
-// C. Funktioner för annpassad validering
 
 
 // D. Funktioner för hämta/sätta/visa/ta bort felmedelande
