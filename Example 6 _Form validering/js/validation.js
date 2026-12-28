@@ -147,15 +147,25 @@ function validateParentsConsent() {
 function setErrorMessage(el, message) {
     el.dataset.errorMessage = message;      //Lagra felmeddelande med elementet
 }
-
 function getErrorMessage(el) {
-    return el.dataset.errorMessage || el.title
+    return el.dataset.errorMessage || el.title;
 }
 function showErrorMessage(el) {
+    let errorContainer = el.nextElementSibling;         //Hämta nästa syskon som är felmeddelande
 
+    if(!errorContainer || !errorContainer.matches('.error.message')) {      //Om inget fel existerar
+        errorContainer = document.createElement('span');                      //Skapa en span för felet
+        errorContainer.className = 'error message';
+        el.insertAdjacentElement('afterend', errorContainer);               //Sätt den efter fältet
+        
+    }
+    errorContainer.textContent = getErrorMessage(el);                       //Lägg till felmeddelandetext
 }
 function removeErrorMessage(el) {
-
+    let errorContainer = el.nextElementSibling;
+    if(errorContainer && errorContainer.matches('.error.message')) {
+        errorContainer.remove();                                            //Ta bort felmeddelandet
+    }
 }
 
 
